@@ -1,0 +1,70 @@
+# ─────── Python ───────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ─────── 虚拟环境 ───────
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# ─────── 运行时产物 ───────
+# 报告 / 日志 / 临时数据
+reports/*.html
+!reports/.gitkeep
+logs/*.log
+!logs/.gitkeep
+data/*.csv
+!data/.gitkeep
+*.tmp
+
+# ─────── IDE / 编辑器 ───────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ─────── 测试 / 覆盖率 ───────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# ─────── Jupyter ───────
+.ipynb_checkpoints/
+profile_default/
+
+# ─────── mypy / 类型检查 ───────
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/

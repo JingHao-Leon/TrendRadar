@@ -1,0 +1,38 @@
+# TrendRadar 默认配置
+# 中文注释：# 开头，所有字段都可按需调整
+
+# ────────────── 关键词过滤 ──────────────
+# 留空 [] = 聚合所有事件
+# 填了 = 只聚合标题包含这些关键词的事件（任一命中即可）
+keywords:
+  # - 比亚迪
+  # - 高考
+  # - 618
+
+# ────────────── 数据源开关 ──────────────
+platforms:
+  weibo_hot: true      # 微博热搜
+  zhihu_hot: true      # 知乎热榜
+  bilibili_hot: true   # B 站热门
+
+# ────────────── 抓取参数 ──────────────
+time_window_hours: 24          # 只看最近 N 小时
+max_items_per_platform: 50     # 每平台最多抓多少条
+request_timeout_sec: 10        # 单个 HTTP 请求超时
+retry_times: 2                 # 失败重试次数
+
+# ────────────── 情感分析 ──────────────
+sentiment_backend: snownlp     # snownlp | ollama
+# 当 sentiment_backend = ollama 时生效
+ollama:
+  base_url: http://localhost:11434
+  model: qwen2:7b
+
+# ────────────── 报告 ──────────────
+report_title: TrendRadar 热点雷达
+output_dir: reports
+open_report_after_run: false   # 跑完后自动打开浏览器（默认关，CI 友好）
+
+# ────────────── 日志 ──────────────
+log_level: INFO
+log_file: logs/trendradar.log

@@ -1,0 +1,39 @@
+[2026-06-15 03:03:33] INFO    trendradar.crawlers.weibo · [weibo] 抓取成功，共 50 条
+[2026-06-15 03:03:35] INFO    trendradar.crawlers.zhihu · [zhihu] 抓取成功，共 30 条
+[2026-06-15 03:03:36] INFO    trendradar.crawlers.bilibili · [bilibili] 抓取成功，共 50 条
+[2026-06-15 03:03:36] INFO    trendradar.analyzers.forum · 启动 Forum：输入 130 条
+Building prefix dict from the default dictionary ...
+Loading model from cache /Users/ahs/.mavis/.opencode/tmp/jieba.cache
+Loading model cost 0.283 seconds.
+Prefix dict has been built successfully.
+[2026-06-15 03:03:36] INFO    trendradar.analyzers.cluster · 聚合完成：130 条 → 126 个事件
+[2026-06-15 03:03:36] INFO    trendradar.analyzers.sentiment · 情感分析完成：126 个事件
+[2026-06-15 03:03:36] INFO    trendradar.analyzers.trend · 趋势分析完成：126 个事件
+[2026-06-15 03:03:36] INFO    trendradar.analyzers.forum · Forum 完成：126 个事件，跨平台 TOP1 = 2026 年世界杯小组赛 E 组，德国 
+/Users/ahs/Documents/文档/TrendRadar/trendradar/reporters/charts.py:63: UserWarning: Glyph 128994 (\N{LARGE GREEN CIRCLE}) missing from font(s) Songti SC.
+  fig.savefig(buf, format="png", dpi=110, bbox_inches="tight", facecolor="white")
+/Users/ahs/Documents/文档/TrendRadar/trendradar/reporters/charts.py:63: UserWarning: Glyph 9898 (\N{MEDIUM WHITE CIRCLE}) missing from font(s) Songti SC.
+  fig.savefig(buf, format="png", dpi=110, bbox_inches="tight", facecolor="white")
+/Users/ahs/Documents/文档/TrendRadar/trendradar/reporters/charts.py:63: UserWarning: Glyph 128308 (\N{LARGE RED CIRCLE}) missing from font(s) Songti SC.
+  fig.savefig(buf, format="png", dpi=110, bbox_inches="tight", facecolor="white")
+[2026-06-15 03:03:37] INFO    trendradar.reporters.ir · IR 构建完成：4 张图表，126 个事件
+[2026-06-15 03:03:37] INFO    trendradar.reporters.renderer · 报告已生成：reports/report-2026-06-15_030337.html (521.7 KB)
+🚀 TrendRadar 启动 · 配置：{'weibo_hot': True, 'zhihu_hot': True, 'bilibili_hot': True} · 关键词：（全部）
+📥 抓取汇总：
+   · 微博: 50 条
+   · 知乎: 30 条
+   · B 站: 50 条
+📊 报告已生成：reports/report-2026-06-15_030337.html
+🔗 最新链接：reports/latest.html
+
+🏆 TOP 5 事件：
+   #1 [🟢 全网好评] 2026 年世界杯小组赛 E 组，德国 vs 库拉索，如何评价本场比赛？
+        平台：微博,知乎 · 声量：129.9 · 情感：+0.66
+   #2 [⚪ 一般热点] 我们几千年前就蒸馒头蒸饭，为什么蒸汽机是外国人发明的呢？
+        平台：知乎 · 声量：100.0 · 情感：-1.00
+   #3 [⚪ 一般热点] 陕西地震
+        平台：微博 · 声量：100.0 · 情感：+0.54
+   #4 [⚪ 一般热点] 如何看待张雪机车获得第六冠？
+        平台：知乎 · 声量：93.1 · 情感：+0.65
+   #5 [⚪ 一般热点] 如果微信开始收费，每年的年费是500，您是否还会继续使用呢？
+        平台：知乎 · 声量：81.8 · 情感：-0.86

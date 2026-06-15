@@ -1,0 +1,14 @@
+# 强制 LF 行尾（避免 Windows 用户的 CRLF 警告）
+* text=auto eol=lf
+
+# 二进制文件不要 diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.gz binary
+*.ttf binary
+*.ttc binary

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>TrendRadar 热点雷达 · 演示 · 2026-06-15T01:03:32</title>
+<style>
+  :root {
+    --primary: #4f46e5; --green: #10b981; --red: #ef4444;
+    --gray-bg: #f9fafb; --gray-text: #6b7280; --gray-border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         margin: 0; padding: 24px; background: #f5f5f7; color: #111827; line-height: 1.6; }
+  .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 32px; border-radius: 8px;
+               box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  h1 { margin: 0 0 8px 0; font-size: 28px; color: var(--primary); }
+  .meta { color: var(--gray-text); font-size: 14px; margin-bottom: 24px; }
+  .summary { background: var(--gray-bg); padding: 16px 20px; border-radius: 6px; margin-bottom: 24px;
+             display: flex; gap: 24px; flex-wrap: wrap; }
+  .summary-item { display: flex; flex-direction: column; }
+  .summary-label { font-size: 12px; color: var(--gray-text); text-transform: uppercase; }
+  .summary-value { font-size: 20px; font-weight: 600; color: var(--primary); }
+  .charts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px; }
+  .chart-card { background: var(--gray-bg); padding: 16px; border-radius: 6px; }
+  .chart-card.full { grid-column: 1 / -1; }
+  h2 { font-size: 20px; margin-top: 32px; border-left: 4px solid var(--primary); padding-left: 12px; }
+  .event { border: 1px solid var(--gray-border); border-radius: 6px; padding: 16px; margin-bottom: 12px;
+           background: #fff; transition: transform .15s; }
+  .event:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  .event-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .rank { background: var(--primary); color: #fff; padding: 2px 8px; border-radius: 4px;
+          font-size: 12px; font-weight: 600; }
+  .tag { padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+  .tag.positive { background: #d1fae5; color: var(--green); }
+  .tag.negative { background: #fee2e2; color: var(--red); }
+  .tag.neutral { background: #f3f4f6; color: var(--gray-text); }
+  .tag.warning { background: #fef3c7; color: #92400e; }
+  .event-title { font-size: 16px; font-weight: 600; flex: 1; }
+  .event-meta { font-size: 12px; color: var(--gray-text); margin-bottom: 8px; }
+  .platform-chip { display: inline-block; padding: 2px 6px; margin-right: 4px;
+                   background: #e0e7ff; color: var(--primary); border-radius: 3px; font-size: 11px; }
+  .sentiment-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden;
+                   background: #e5e7eb; margin: 8px 0; }
+  .sentiment-bar .pos { background: var(--green); }
+  .sentiment-bar .neu { background: #9ca3af; }
+  .sentiment-bar .neg { background: var(--red); }
+  .item-list { margin-top: 8px; padding-left: 0; list-style: none; }
+  .item-list li { padding: 4px 0; font-size: 13px; color: #374151; }
+  .item-list a { color: var(--primary); text-decoration: none; }
+  .item-list a:hover { text-decoration: underline; }
+  .keywords { margin-top: 8px; font-size: 12px; color: var(--gray-text); }
+  .kw { display: inline-block; background: #f3f4f6; padding: 2px 6px; border-radius: 3px; margin: 2px; }
+  footer { margin-top: 32px; text-align: center; color: var(--gray-text); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>TrendRadar 热点雷达 · 演示</h1>
+  <div class="meta">生成时间：2026-06-15T01:03:32 · 由 TrendRadar 自动生成</div>
+
+  
+  <div class="summary">
+    <div class="summary-item"><span class="summary-label">聚合事件</span>
+      <span class="summary-value">13</span></div>
+    <div class="summary-item"><span class="summary-label">跨平台事件</span>
+      <span class="summary-value">2</span></div>
+    <div class="summary-item"><span class="summary-label">正面占比</span>
+      <span class="summary-value" style="color:var(--green)">0.0%</span></div>
+    <div class="summary-item"><span class="summary-label">负面占比</span>
+      <span class="summary-value" style="color:var(--red)">0.0%</span></div>
+  </div>
+  
+
+  <div class="charts">
+    
+    <div class="chart-card ">
+      <div id="sentiment-pie"></div>
+    </div>
+    
+    <div class="chart-card ">
+      <div id="platform-bar"></div>
+    </div>
+    
+    <div class="chart-card full">
+      <div id="top10-bar"></div>
+    </div>
+    
+    <div class="chart-card full">
+      <div id="keyword-cloud"></div>
+    </div>
+    
+  </div>
+
+  <h2>聚合事件 TOP 13</h2>
+  
+  <div class="event">
+    <div class="event-head">
+      <span class="rank">#1</span>
+      <span class="event-title">比亚迪全新秦 L EV 上市 售价 9.98 万起</span>
+      <span class="tag neutral">⚪ 一般热点</span>
+    </div>
+    <div class="event-meta">
+      跨平台声量 183.0 · 趋势分 0.7 ·
+      <span class="platform-chip">微博</span><span class="platform-chip">知乎</span>
+    </div>
+    <div class="sentiment-bar">
+      
+      
+        <div class="pos" style="width: 0.0%"></div>
+        <div class="neu" style="width: 100.0%"></div>
+        <div class="neg" style="width: 0.0%"></div>
+      
+    </div>
+    
+    <div class="keywords">
+      <span class="kw">9.98</span><span class="kw">ev</span><span class="kw">上市</span><span class="kw">全新</span><span class="kw">售价</span><span class="kw">性价比</span><span class="kw">比亚迪</span><span class="kw">看待</span>
+    </div>
+    
+    <ul class="item-list">
+      
+      <li>· <strong>[微博]</strong>
+        <a href="https://weibo.com/mock/1" target="_blank" rel="noopener">比亚迪全新秦 L EV 上市 售价 9.98 万起</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 95.0)</span>
+      </li>
+      
+      <li>· <strong>[知乎]</strong>
+        <a href="https://zhihu.com/mock/1" target="_blank" rel="noopener">如何看待比亚迪秦 L EV 上市？性价比如何？</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 88.0)</span>
+      </li>
+      
+    </ul>
+  </div>
+  
+  <div class="event">
+    <div class="event-head">
+      <span class="rank">#2</span>
+      <span class="event-title">2026 高考数学卷分析：难度跳跃式提升</span>
+      <span class="tag neutral">⚪ 一般热点</span>
+    </div>
+    <div class="event-meta">
+      跨平台声量 165.0 · 趋势分 0.641 ·
+      <span class="platform-chip">微博</span><span class="platform-chip">知乎</span>
+    </div>
+    <div class="sentiment-bar">
+      
+      
+        <div class="pos" style="width: 0.0%"></div>
+        <div class="neu" style="width: 100.0%"></div>
+        <div class="neg" style="width: 0.0%"></div>
+      
+    </div>
+    
+    <div class="keywords">
+      <span class="kw">分析</span><span class="kw">创新</span><span class="kw">提升</span><span class="kw">数学</span><span class="kw">考生</span><span class="kw">跳跃式</span><span class="kw">难度</span><span class="kw">高考</span>
+    </div>
+    
+    <ul class="item-list">
+      
+      <li>· <strong>[微博]</strong>
+        <a href="https://weibo.com/mock/4" target="_blank" rel="noopener">高考数学难度创新高 考生哭晕</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 70.0)</span>
+      </li>
+      
+      <li>· <strong>[知乎]</strong>
+        <a href="https://zhihu.com/mock/2" target="_blank" rel="noopener">2026 高考数学卷分析：难度跳跃式提升</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 95.0)</span>
+      </li>
+      
+    </ul>
+  </div>
+  
+  <div class="event">
+    <div class="event-head">
+      <span class="rank">#3</span>
+      <span class="event-title">2026 高考首日 各地作文题汇总</span>
+      <span class="tag neutral">⚪ 一般热点</span>
+    </div>
+    <div class="event-meta">
+      跨平台声量 92.0 · 趋势分 0.302 ·
+      <span class="platform-chip">微博</span>
+    </div>
+    <div class="sentiment-bar">
+      
+      
+        <div class="pos" style="width: 0.0%"></div>
+        <div class="neu" style="width: 100.0%"></div>
+        <div class="neg" style="width: 0.0%"></div>
+      
+    </div>
+    
+    <div class="keywords">
+      <span class="kw">作文题</span><span class="kw">各地</span><span class="kw">汇总</span><span class="kw">首日</span><span class="kw">高考</span>
+    </div>
+    
+    <ul class="item-list">
+      
+      <li>· <strong>[微博]</strong>
+        <a href="https://weibo.com/mock/3" target="_blank" rel="noopener">2026 高考首日 各地作文题汇总</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 92.0)</span>
+      </li>
+      
+    </ul>
+  </div>
+  
+  <div class="event">
+    <div class="event-head">
+      <span class="rank">#4</span>
+      <span class="event-title">618 首日战报：京东淘宝天猫成交破纪录</span>
+      <span class="tag neutral">⚪ 一般热点</span>
+    </div>
+    <div class="event-meta">
+      跨平台声量 85.0 · 趋势分 0.279 ·
+      <span class="platform-chip">微博</span>
+    </div>
+    <div class="sentiment-bar">
+      
+      
+        <div class="pos" style="width: 0.0%"></div>
+        <div class="neu" style="width: 100.0%"></div>
+        <div class="neg" style="width: 0.0%"></div>
+      
+    </div>
+    
+    <div class="keywords">
+      <span class="kw">京东</span><span class="kw">天猫</span><span class="kw">成交</span><span class="kw">战报</span><span class="kw">淘宝</span><span class="kw">破纪录</span><span class="kw">首日</span>
+    </div>
+    
+    <ul class="item-list">
+      
+      <li>· <strong>[微博]</strong>
+        <a href="https://weibo.com/mock/5" target="_blank" rel="noopener">618 首日战报：京东淘宝天猫成交破纪录</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 85.0)</span>
+      </li>
+      
+    </ul>
+  </div>
+  
+  <div class="event">
+    <div class="event-head">
+      <span class="rank">#5</span>
+      <span class="event-title">【测评】比亚迪秦 L EV 实测续航 700km！</span>
+      <span class="tag neutral">⚪ 一般热点</span>
+    </div>
+    <div class="event-meta">
+      跨平台声量 82.0 · 趋势分 0.269 ·
+      <span class="platform-chip">B 站</span>
+    </div>
+    <div class="sentiment-bar">
+      
+      
+        <div class="pos" style="width: 0.0%"></div>
+        <div class="neu" style="width: 100.0%"></div>
+        <div class="neg" style="width: 0.0%"></div>
+      
+    </div>
+    
+    <div class="keywords">
+      <span class="kw">700km</span><span class="kw">ev</span><span class="kw">实测</span><span class="kw">比亚迪</span><span class="kw">测评</span><span class="kw">续航</span>
+    </div>
+    
+    <ul class="item-list">
+      
+      <li>· <strong>[B 站]</strong>
+        <a href="https://bilibili.com/mock/1" target="_blank" rel="noopener">【测评】比亚迪秦 L EV 实测续航 700km！</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 82.0)</span>
+      </li>
+      
+    </ul>
+  </div>
+  
+  <div class="event">
+    <div class="event-head">
+      <span class="rank">#6</span>
+      <span class="event-title">比亚迪秦 L EV 订单破 5 万 产能告急</span>
+      <span class="tag neutral">⚪ 一般热点</span>
+    </div>
+    <div class="event-meta">
+      跨平台声量 78.0 · 趋势分 0.256 ·
+      <span class="platform-chip">微博</span>
+    </div>
+    <div class="sentiment-bar">
+      
+      
+        <div class="pos" style="width: 0.0%"></div>
+        <div class="neu" style="width: 100.0%"></div>
+        <div class="neg" style="width: 0.0%"></div>
+      
+    </div>
+    
+    <div class="keywords">
+      <span class="kw">ev</span><span class="kw">产能</span><span class="kw">告急</span><span class="kw">比亚迪</span><span class="kw">订单</span>
+    </div>
+    
+    <ul class="item-list">
+      
+      <li>· <strong>[微博]</strong>
+        <a href="https://weibo.com/mock/2" target="_blank" rel="noopener">比亚迪秦 L EV 订单破 5 万 产能告急</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 78.0)</span>
+      </li>
+      
+    </ul>
+  </div>
+  
+  <div class="event">
+    <div class="event-head">
+      <span class="rank">#7</span>
+      <span class="event-title">618 值得买清单：数码家电避坑指南</span>
+      <span class="tag neutral">⚪ 一般热点</span>
+    </div>
+    <div class="event-meta">
+      跨平台声量 76.0 · 趋势分 0.249 ·
+      <span class="platform-chip">知乎</span>
+    </div>
+    <div class="sentiment-bar">
+      
+      
+        <div class="pos" style="width: 0.0%"></div>
+        <div class="neu" style="width: 100.0%"></div>
+        <div class="neg" style="width: 0.0%"></div>
+      
+    </div>
+    
+    <div class="keywords">
+      <span class="kw">值得</span><span class="kw">家电</span><span class="kw">指南</span><span class="kw">数码</span><span class="kw">清单</span><span class="kw">避坑</span>
+    </div>
+    
+    <ul class="item-list">
+      
+      <li>· <strong>[知乎]</strong>
+        <a href="https://zhihu.com/mock/4" target="_blank" rel="noopener">618 值得买清单：数码家电避坑指南</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 76.0)</span>
+      </li>
+      
+    </ul>
+  </div>
+  
+  <div class="event">
+    <div class="event-head">
+      <span class="rank">#8</span>
+      <span class="event-title">高考作文题引争议 专家解读</span>
+      <span class="tag neutral">⚪ 一般热点</span>
+    </div>
+    <div class="event-meta">
+      跨平台声量 72.0 · 趋势分 0.236 ·
+      <span class="platform-chip">知乎</span>
+    </div>
+    <div class="sentiment-bar">
+      
+      
+        <div class="pos" style="width: 0.0%"></div>
+        <div class="neu" style="width: 100.0%"></div>
+        <div class="neg" style="width: 0.0%"></div>
+      
+    </div>
+    
+    <div class="keywords">
+      <span class="kw">专家</span><span class="kw">争议</span><span class="kw">作文题</span><span class="kw">解读</span><span class="kw">高考</span>
+    </div>
+    
+    <ul class="item-list">
+      
+      <li>· <strong>[知乎]</strong>
+        <a href="https://zhihu.com/mock/3" target="_blank" rel="noopener">高考作文题引争议 专家解读</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 72.0)</span>
+      </li>
+      
+    </ul>
+  </div>
+  
+  <div class="event">
+    <div class="event-head">
+      <span class="rank">#9</span>
+      <span class="event-title">618 数码好物推荐 这 5 件闭眼买</span>
+      <span class="tag neutral">⚪ 一般热点</span>
+    </div>
+    <div class="event-meta">
+      跨平台声量 68.0 · 趋势分 0.223 ·
+      <span class="platform-chip">B 站</span>
+    </div>
+    <div class="sentiment-bar">
+      
+      
+        <div class="pos" style="width: 0.0%"></div>
+        <div class="neu" style="width: 100.0%"></div>
+        <div class="neg" style="width: 0.0%"></div>
+      
+    </div>
+    
+    <div class="keywords">
+      <span class="kw">好物</span><span class="kw">推荐</span><span class="kw">数码</span><span class="kw">闭眼</span>
+    </div>
+    
+    <ul class="item-list">
+      
+      <li>· <strong>[B 站]</strong>
+        <a href="https://bilibili.com/mock/4" target="_blank" rel="noopener">618 数码好物推荐 这 5 件闭眼买</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 68.0)</span>
+      </li>
+      
+    </ul>
+  </div>
+  
+  <div class="event">
+    <div class="event-head">
+      <span class="rank">#10</span>
+      <span class="event-title">比亚迪秦 L 对比小米 SU7 谁更值得买</span>
+      <span class="tag neutral">⚪ 一般热点</span>
+    </div>
+    <div class="event-meta">
+      跨平台声量 65.0 · 趋势分 0.213 ·
+      <span class="platform-chip">B 站</span>
+    </div>
+    <div class="sentiment-bar">
+      
+      
+        <div class="pos" style="width: 0.0%"></div>
+        <div class="neu" style="width: 100.0%"></div>
+        <div class="neg" style="width: 0.0%"></div>
+      
+    </div>
+    
+    <div class="keywords">
+      <span class="kw">su7</span><span class="kw">值得</span><span class="kw">对比</span><span class="kw">小米</span><span class="kw">比亚迪</span>
+    </div>
+    
+    <ul class="item-list">
+      
+      <li>· <strong>[B 站]</strong>
+        <a href="https://bilibili.com/mock/2" target="_blank" rel="noopener">比亚迪秦 L 对比小米 SU7 谁更值得买</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 65.0)</span>
+      </li>
+      
+    </ul>
+  </div>
+  
+  <div class="event">
+    <div class="event-head">
+      <span class="rank">#11</span>
+      <span class="event-title">某明星工作室发声明 否认恋情传闻</span>
+      <span class="tag neutral">⚪ 一般热点</span>
+    </div>
+    <div class="event-meta">
+      跨平台声量 60.0 · 趋势分 0.197 ·
+      <span class="platform-chip">微博</span>
+    </div>
+    <div class="sentiment-bar">
+      
+      
+        <div class="pos" style="width: 0.0%"></div>
+        <div class="neu" style="width: 100.0%"></div>
+        <div class="neg" style="width: 0.0%"></div>
+      
+    </div>
+    
+    <div class="keywords">
+      <span class="kw">传闻</span><span class="kw">发声明</span><span class="kw">否认</span><span class="kw">工作室</span><span class="kw">恋情</span><span class="kw">明星</span>
+    </div>
+    
+    <ul class="item-list">
+      
+      <li>· <strong>[微博]</strong>
+        <a href="https://weibo.com/mock/6" target="_blank" rel="noopener">某明星工作室发声明 否认恋情传闻</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 60.0)</span>
+      </li>
+      
+    </ul>
+  </div>
+  
+  <div class="event">
+    <div class="event-head">
+      <span class="rank">#12</span>
+      <span class="event-title">高考加油！UP 主考前祝福合集</span>
+      <span class="tag neutral">⚪ 一般热点</span>
+    </div>
+    <div class="event-meta">
+      跨平台声量 58.0 · 趋势分 0.19 ·
+      <span class="platform-chip">B 站</span>
+    </div>
+    <div class="sentiment-bar">
+      
+      
+        <div class="pos" style="width: 0.0%"></div>
+        <div class="neu" style="width: 100.0%"></div>
+        <div class="neg" style="width: 0.0%"></div>
+      
+    </div>
+    
+    <div class="keywords">
+      <span class="kw">up</span><span class="kw">主考</span><span class="kw">加油</span><span class="kw">合集</span><span class="kw">祝福</span><span class="kw">高考</span>
+    </div>
+    
+    <ul class="item-list">
+      
+      <li>· <strong>[B 站]</strong>
+        <a href="https://bilibili.com/mock/3" target="_blank" rel="noopener">高考加油！UP 主考前祝福合集</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 58.0)</span>
+      </li>
+      
+    </ul>
+  </div>
+  
+  <div class="event">
+    <div class="event-head">
+      <span class="rank">#13</span>
+      <span class="event-title">游戏更新公告：新角色上线</span>
+      <span class="tag neutral">⚪ 一般热点</span>
+    </div>
+    <div class="event-meta">
+      跨平台声量 50.0 · 趋势分 0.164 ·
+      <span class="platform-chip">B 站</span>
+    </div>
+    <div class="sentiment-bar">
+      
+      
+        <div class="pos" style="width: 0.0%"></div>
+        <div class="neu" style="width: 100.0%"></div>
+        <div class="neg" style="width: 0.0%"></div>
+      
+    </div>
+    
+    <div class="keywords">
+      <span class="kw">上线</span><span class="kw">公告</span><span class="kw">更新</span><span class="kw">游戏</span><span class="kw">角色</span>
+    </div>
+    
+    <ul class="item-list">
+      
+      <li>· <strong>[B 站]</strong>
+        <a href="https://bilibili.com/mock/5" target="_blank" rel="noopener">游戏更新公告：新角色上线</a>
+        <span style="color:#9ca3af;font-size:11px;">(热度 50.0)</span>
+      </li>
+      
+    </ul>
+  </div>
+  
+
+  <footer>
+    TrendRadar · 由 Mavis + 你 共同构建 ·
+    <a href="https://github.com/YOUR_USERNAME/TrendRadar" style="color:var(--primary)">GitHub</a>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script>
+const IR_CHARTS = [{"data": {"categories": ["\u6b63\u9762 \ud83d\udfe2", "\u4e2d\u6027 \u26aa", "\u8d1f\u9762 \ud83d\udd34"], "values": [0, 15, 0]}, "id": "sentiment-pie", "options": {}, "title": "\u5168\u7f51\u60c5\u611f\u5206\u5e03", "type": "pie"}, {"data": {"categories": ["\u5fae\u535a", "\u77e5\u4e4e", "B \u7ad9"], "values": [6, 4, 5]}, "id": "platform-bar", "options": {}, "title": "\u5e73\u53f0\u6765\u6e90\u5206\u5e03", "type": "bar"}, {"data": {"categories": ["\u6bd4\u4e9a\u8fea\u5168\u65b0\u79e6 L EV \u4e0a\u5e02 \u552e\u4ef7 9.", "2026 \u9ad8\u8003\u6570\u5b66\u5377\u5206\u6790\uff1a\u96be\u5ea6\u8df3\u8dc3\u5f0f\u63d0\u5347", "2026 \u9ad8\u8003\u9996\u65e5 \u5404\u5730\u4f5c\u6587\u9898\u6c47\u603b", "618 \u9996\u65e5\u6218\u62a5\uff1a\u4eac\u4e1c\u6dd8\u5b9d\u5929\u732b\u6210\u4ea4\u7834\u7eaa\u5f55", "\u3010\u6d4b\u8bc4\u3011\u6bd4\u4e9a\u8fea\u79e6 L EV \u5b9e\u6d4b\u7eed\u822a 7", "\u6bd4\u4e9a\u8fea\u79e6 L EV \u8ba2\u5355\u7834 5 \u4e07 \u4ea7\u80fd", "618 \u503c\u5f97\u4e70\u6e05\u5355\uff1a\u6570\u7801\u5bb6\u7535\u907f\u5751\u6307\u5357", "\u9ad8\u8003\u4f5c\u6587\u9898\u5f15\u4e89\u8bae \u4e13\u5bb6\u89e3\u8bfb", "618 \u6570\u7801\u597d\u7269\u63a8\u8350 \u8fd9 5 \u4ef6\u95ed\u773c\u4e70", "\u6bd4\u4e9a\u8fea\u79e6 L \u5bf9\u6bd4\u5c0f\u7c73 SU7 \u8c01\u66f4\u503c\u5f97"], "values": [183.0, 165.0, 92.0, 85.0, 82.0, 78.0, 76.0, 72.0, 68.0, 65.0]}, "id": "top10-bar", "options": {"horizontal": true}, "title": "TOP 10 \u4e8b\u4ef6\u70ed\u5ea6", "type": "bar"}, {"data": {"words": [{"name": "\u6bd4\u4e9a\u8fea", "value": 4}, {"name": "\u9ad8\u8003", "value": 4}, {"name": "ev", "value": 3}, {"name": "\u4f5c\u6587\u9898", "value": 2}, {"name": "\u9996\u65e5", "value": 2}, {"name": "\u503c\u5f97", "value": 2}, {"name": "\u6570\u7801", "value": 2}, {"name": "9.98", "value": 1}, {"name": "\u4e0a\u5e02", "value": 1}, {"name": "\u5168\u65b0", "value": 1}, {"name": "\u552e\u4ef7", "value": 1}, {"name": "\u6027\u4ef7\u6bd4", "value": 1}, {"name": "\u770b\u5f85", "value": 1}, {"name": "\u5206\u6790", "value": 1}, {"name": "\u521b\u65b0", "value": 1}, {"name": "\u63d0\u5347", "value": 1}, {"name": "\u6570\u5b66", "value": 1}, {"name": "\u8003\u751f", "value": 1}, {"name": "\u8df3\u8dc3\u5f0f", "value": 1}, {"name": "\u96be\u5ea6", "value": 1}, {"name": "\u5404\u5730", "value": 1}, {"name": "\u6c47\u603b", "value": 1}, {"name": "\u4eac\u4e1c", "value": 1}, {"name": "\u5929\u732b", "value": 1}, {"name": "\u6210\u4ea4", "value": 1}, {"name": "\u6218\u62a5", "value": 1}, {"name": "\u6dd8\u5b9d", "value": 1}, {"name": "\u7834\u7eaa\u5f55", "value": 1}, {"name": "700km", "value": 1}, {"name": "\u5b9e\u6d4b", "value": 1}, {"name": "\u6d4b\u8bc4", "value": 1}, {"name": "\u7eed\u822a", "value": 1}, {"name": "\u4ea7\u80fd", "value": 1}, {"name": "\u544a\u6025", "value": 1}, {"name": "\u8ba2\u5355", "value": 1}, {"name": "\u5bb6\u7535", "value": 1}, {"name": "\u6307\u5357", "value": 1}, {"name": "\u6e05\u5355", "value": 1}, {"name": "\u907f\u5751", "value": 1}, {"name": "\u4e13\u5bb6", "value": 1}, {"name": "\u4e89\u8bae", "value": 1}, {"name": "\u89e3\u8bfb", "value": 1}, {"name": "\u597d\u7269", "value": 1}, {"name": "\u63a8\u8350", "value": 1}, {"name": "\u95ed\u773c", "value": 1}, {"name": "su7", "value": 1}, {"name": "\u5bf9\u6bd4", "value": 1}, {"name": "\u5c0f\u7c73", "value": 1}, {"name": "\u4f20\u95fb", "value": 1}, {"name": "\u53d1\u58f0\u660e", "value": 1}, {"name": "\u5426\u8ba4", "value": 1}, {"name": "\u5de5\u4f5c\u5ba4", "value": 1}, {"name": "\u604b\u60c5", "value": 1}, {"name": "\u660e\u661f", "value": 1}, {"name": "up", "value": 1}, {"name": "\u4e3b\u8003", "value": 1}, {"name": "\u52a0\u6cb9", "value": 1}, {"name": "\u5408\u96c6", "value": 1}, {"name": "\u795d\u798f", "value": 1}, {"name": "\u4e0a\u7ebf", "value": 1}]}, "id": "keyword-cloud", "options": {}, "title": "\u70ed\u70b9\u5173\u952e\u8bcd\u4e91", "type": "wordcloud"}];
+IR_CHARTS.forEach(function(chart) {
+  const el = document.getElementById(chart.id);
+  if (!el) return;
+  const instance = echarts.init(el);
+  const isHorizontal = chart.options && chart.options.horizontal;
+
+  if (chart.type === 'pie') {
+    instance.setOption({
+      title: { text: chart.title, left: 'center' },
+      tooltip: { trigger: 'item' },
+      legend: { bottom: 10 },
+      series: [{
+        type: 'pie', radius: ['40%', '70%'],
+        data: chart.data.categories.map(function(name, i) {
+          return { name: name, value: chart.data.values[i] };
+        }),
+        color: ['#10b981', '#9ca3af', '#ef4444']
+      }]
+    });
+  } else if (chart.type === 'bar') {
+    instance.setOption({
+      title: { text: chart.title, left: 'center' },
+      tooltip: {},
+      xAxis: { type: isHorizontal ? 'value' : 'category',
+               data: isHorizontal ? null : chart.data.categories },
+      yAxis: { type: isHorizontal ? 'category' : 'value',
+               data: isHorizontal ? chart.data.categories : null },
+      series: [{ type: 'bar', data: chart.data.values, itemStyle: { color: '#4f46e5' } }]
+    });
+  } else if (chart.type === 'wordcloud') {
+    instance.setOption({
+      title: { text: chart.title, left: 'center' },
+      tooltip: {},
+      series: [{
+        type: 'wordCloud', shape: 'circle', sizeRange: [14, 60],
+        rotationRange: [-30, 30],
+        textStyle: { fontFamily: 'PingFang SC, sans-serif' },
+        data: chart.data.words
+      }]
+    });
+  }
+});
+</script>
+</body>
+</html>
